@@ -203,6 +203,7 @@ protected:
 	CString				m_NoAmendStr;
 	BOOL				m_bCreateNewBranch;
 	BOOL				m_bSetAuthor;
+	BOOL				m_bNoVerify = FALSE;
 	CString				m_sAuthor;
 	volatile bool		m_bDoNotStoreLastSelectedLine = true; // true on first start of commit dialog and set on recommit
 	BOOL				m_bStagingSupport;
@@ -277,6 +278,7 @@ protected:
 	afx_msg void OnBnClickedSignOff();
 	afx_msg void OnBnClickedCommitAmend();
 	afx_msg void OnBnClickedCommitMessageOnly();
+	afx_msg void OnBnClickedNoVerify();
 	afx_msg void OnBnClickedWholeProject();
 	afx_msg void OnScnUpdateUI(NMHDR *pNMHDR, LRESULT *pResult);
 	afx_msg void OnStnClickedViewPatch();

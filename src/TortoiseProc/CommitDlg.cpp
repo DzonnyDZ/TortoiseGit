@@ -91,6 +91,7 @@ void CCommitDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Check(pDX, IDC_NOAUTOSELECTSUBMODULES, m_bDoNotAutoselectSubmodules);
 	DDX_Check(pDX,IDC_COMMIT_AMEND,m_bCommitAmend);
 	DDX_Check(pDX, IDC_COMMIT_MESSAGEONLY, m_bCommitMessageOnly);
+	DDX_Check(pDX, IDC_COMMIT_NOVERIFY, m_bNoVerify);
 	DDX_Check(pDX,IDC_COMMIT_AMENDDIFF,m_bAmendDiffToLastCommit);
 	DDX_Check(pDX, IDC_COMMIT_SETAUTHOR, m_bSetAuthor);
 	DDX_Check(pDX, IDC_STAGINGSUPPORT, m_bStagingSupport);
@@ -134,6 +135,7 @@ BEGIN_MESSAGE_MAP(CCommitDlg, CResizableStandAloneDialog)
 	ON_BN_CLICKED(IDC_SIGNOFF, &CCommitDlg::OnBnClickedSignOff)
 	ON_BN_CLICKED(IDC_COMMIT_AMEND, &CCommitDlg::OnBnClickedCommitAmend)
 	ON_BN_CLICKED(IDC_COMMIT_MESSAGEONLY, &CCommitDlg::OnBnClickedCommitMessageOnly)
+	ON_BN_CLICKED(IDC_COMMIT_NOVERIFY, &CCommitDlg::OnBnClickedNoVerify)
 	ON_BN_CLICKED(IDC_WHOLE_PROJECT, &CCommitDlg::OnBnClickedWholeProject)
 	ON_COMMAND(ID_FOCUS_MESSAGE,&CCommitDlg::OnFocusMessage)
 	ON_COMMAND(ID_FOCUS_FILELIST, OnFocusFileList)
@@ -272,6 +274,7 @@ BOOL CCommitDlg::OnInitDialog()
 	m_tooltips.AddTool(IDC_COMMIT_AMEND,IDS_COMMIT_AMEND_TT);
 	m_tooltips.AddTool(IDC_MERGEACTIVE, IDC_MERGEACTIVE_TT);
 	m_tooltips.AddTool(IDC_COMMIT_MESSAGEONLY, IDS_COMMIT_MESSAGEONLY_TT);
+	m_tooltips.AddTool(IDC_COMMIT_NOVERIFY, IDS_COMMIT_NOVERIFY_TT);
 	m_tooltips.AddTool(IDC_COMMIT_AS_COMMIT_DATE, IDS_COMMIT_AS_COMMIT_DATE_TT);
 
 	CBugTraqAssociations bugtraq_associations;
@@ -333,6 +336,7 @@ BOOL CCommitDlg::OnInitDialog()
 	AdjustControlSize(IDC_CHECK_NEWBRANCH);
 	AdjustControlSize(IDC_COMMIT_AMEND);
 	AdjustControlSize(IDC_COMMIT_MESSAGEONLY);
+	AdjustControlSize(IDC_COMMIT_NOVERIFY);
 	AdjustControlSize(IDC_COMMIT_AMENDDIFF);
 	AdjustControlSize(IDC_COMMIT_SETDATETIME);
 	AdjustControlSize(IDC_COMMIT_SETAUTHOR);
@@ -386,6 +390,7 @@ BOOL CCommitDlg::OnInitDialog()
 	AddAnchor(IDC_MERGEACTIVE, BOTTOM_RIGHT);
 	AddAnchor(IDC_COMMIT_AMEND,TOP_LEFT);
 	AddAnchor(IDC_COMMIT_MESSAGEONLY, BOTTOM_LEFT);
+	AddAnchor(IDC_COMMIT_NOVERIFY, BOTTOM_LEFT);
 	AddAnchor(IDC_COMMIT_AMENDDIFF,TOP_LEFT);
 	AddAnchor(IDC_COMMIT_SETDATETIME,TOP_LEFT);
 	AddAnchor(IDC_COMMIT_DATEPICKER,TOP_LEFT);
@@ -893,6 +898,8 @@ void CCommitDlg::OnOK()
 		CString allowEmpty = m_bCommitMessageOnly ? L"--allow-empty" : L"";
 		// TODO: make sure notes.amend.rewrite does still work when switching to libgit2
 		cmd.Format(L"git.exe commit %s %s %s %s -F %s", static_cast<LPCWSTR>(author), static_cast<LPCWSTR>(dateTime), static_cast<LPCWSTR>(amend), static_cast<LPCWSTR>(allowEmpty), static_cast<LPCWSTR>(CGit::QuoteParameter(tempfile)));
+		if (m_bNoVerify)
+			cmd += L" --no-verify";
 
 		CProgressDlg progress;
 		progress.m_GitCmd=cmd;
@@ -974,6 +981,8 @@ void CCommitDlg::OnOK()
 
 		if (!progress.m_GitStatus)
 		{
+			m_bNoVerify = FALSE;
+			CheckDlgButton(IDC_COMMIT_NOVERIFY, BST_UNCHECKED);
 			DWORD exitcode = 0xFFFFFFFF;
 			CString error;
 			CHooks::Instance().SetProjectProperties(g_Git.m_CurrentDir, m_ProjectProperties);
@@ -2786,6 +2795,11 @@ void CCommitDlg::OnBnClickedCommitAmend()
 
 	GetDlgItem(IDC_LOGMESSAGE)->SetFocus();
 	Refresh();
+}
+
+void CCommitDlg::OnBnClickedNoVerify()
+{
+	UpdateData();
 }
 
 void CCommitDlg::OnBnClickedCommitMessageOnly()

@@ -2439,6 +2439,10 @@ msgid ""
 " credential helper (recommended) or manually use %HOME%/_netrc."
 msgstr "Standardmäßig speichert Git keine Anmeldeinformationen. Sie können jedoch einen sog. \"Credential helper\" einrichten (empfohlen) oder manuell %HOME%/_netrc benutzen."
 
+#. Resource IDs: (Dialog IDD_COMMITDLG: Control id 1860)
+msgid "Bypass Git &hooks"
+msgstr "Git-&Hooks umgehen"
+
 #. Resource IDs: (cmdCopy_Keytip_RESID)
 msgid "C"
 msgstr "C"
@@ -9743,6 +9747,12 @@ msgstr "Größe"
 #. Resource IDs: (IDS_PATHACTIONS_SKIP, IDS_REBASE_SKIP)
 msgid "Skip"
 msgstr "Überspringen"
+
+#. Resource IDs: (IDS_COMMIT_NOVERIFY_TT)
+msgid ""
+"Skip Git pre-commit and commit-msg hooks for this commit (git commit "
+"--no-verify). Other Git hooks and TortoiseGit hooks still run."
+msgstr "Git-Hooks pre-commit und commit-msg für diese Eintragung überspringen (git commit --no-verify). Andere Git-Hooks und TortoiseGit-Aktionsskripte werden weiterhin ausgeführt."
 
 #. Resource IDs: (IDS_PROC_SKIPPATCH)
 #, c-format

@@ -242,7 +242,7 @@ BEGIN
     CONTROL         "",IDC_PROGRESS,"msctls_progress32",NOT WS_VISIBLE | WS_BORDER,87,246,212,10
 END
 
-IDD_COMMITDLG DIALOGEX 0, 0, 359, 318
+IDD_COMMITDLG DIALOGEX 0, 0, 359, 332
 STYLE DS_SETFONT | DS_FIXEDSYS | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME
 CAPTION "Commit"
 FONT 9, "Segoe UI", 400, 0, 0x1
@@ -287,13 +287,14 @@ BEGIN
     RTEXT           "View Patch>>",IDC_VIEW_PATCH,259,260,76,8
     CONTROL         "Show &Whole Project",IDC_WHOLE_PROJECT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,290,109,10
     CONTROL         "Message onl&y",IDC_COMMIT_MESSAGEONLY,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,301,107,10
-    PUSHBUTTON      "C&ommit",IDOK,171,297,69,14,WS_DISABLED
-    PUSHBUTTON      "Cancel",IDCANCEL,247,297,50,14
-    PUSHBUTTON      "Help",IDHELP,302,297,50,14
+    CONTROL         "Bypass Git &hooks",IDC_COMMIT_NOVERIFY,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,14,315,129,10
+    PUSHBUTTON      "C&ommit",IDOK,171,311,69,14,WS_DISABLED
+    PUSHBUTTON      "Cancel",IDCANCEL,247,311,50,14
+    PUSHBUTTON      "Help",IDHELP,302,311,50,14
     GROUPBOX        "&Message:",IDC_MESSAGEGROUP,6,19,346,135
     GROUPBOX        "Changes made (F5: refresh, double-click on file for diff):",IDC_LISTGROUP,6,162,346,126
     LTEXT           "",IDC_TEXT_INFO,299,105,45,8,0,WS_EX_RIGHT
-    ICON            IDI_MERGEACTIVE,IDC_MERGEACTIVE,147,291,18,17,SS_NOTIFY | SS_REALSIZEIMAGE | NOT WS_VISIBLE,WS_EX_TRANSPARENT
+    ICON            IDI_MERGEACTIVE,IDC_MERGEACTIVE,147,305,18,17,SS_NOTIFY | SS_REALSIZEIMAGE | NOT WS_VISIBLE,WS_EX_TRANSPARENT
 END
 
 IDD_PROMPT DIALOGEX 0, 0, 241, 54
@@ -4124,6 +4125,7 @@ BEGIN
     IDS_ENCRYPT_SSL         "SSL/TLS"
     IDS_COMMIT_MESSAGEONLY_TT 
                             "Allows to create an empty commit which only has a commit message and no files (cf. git commit --allow-empty)."
+    IDS_COMMIT_NOVERIFY_TT   "Skip Git pre-commit and commit-msg hooks for this commit (git commit --no-verify). Other Git hooks and TortoiseGit hooks still run."
     IDS_DISABLEUPDATECHECKSBUTTON "Disable update checks"
     IDS_DISABLEUPDATECHECKS "Do you really want to disable automatic update checks for TortoiseGit?\n\nAutomatic update checks can be re-enabled in TortoiseGit settings on the General page."
     IDS_SETTINGS_DELFILE    "Deleting file"

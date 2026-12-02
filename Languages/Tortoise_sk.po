@@ -2427,6 +2427,10 @@ msgid ""
 " credential helper (recommended) or manually use %HOME%/_netrc."
 msgstr ""
 
+#. Resource IDs: (Dialog IDD_COMMITDLG: Control id 1860)
+msgid "Bypass Git &hooks"
+msgstr "Obísť &háky Gitu"
+
 #. Resource IDs: (cmdCopy_Keytip_RESID)
 msgid "C"
 msgstr ""
@@ -9731,6 +9735,12 @@ msgstr "Veľkosť"
 #. Resource IDs: (IDS_PATHACTIONS_SKIP, IDS_REBASE_SKIP)
 msgid "Skip"
 msgstr "Preskočiť"
+
+#. Resource IDs: (IDS_COMMIT_NOVERIFY_TT)
+msgid ""
+"Skip Git pre-commit and commit-msg hooks for this commit (git commit "
+"--no-verify). Other Git hooks and TortoiseGit hooks still run."
+msgstr "Preskočiť háky Gitu pre-commit a commit-msg pre toto odovzdanie (git commit --no-verify). Ostatné háky Gitu a háky TortoiseGit sa naďalej spúšťajú."
 
 #. Resource IDs: (IDS_PROC_SKIPPATCH)
 #, c-format

@@ -119,6 +119,18 @@
 			</para>
 		</important>
 	</sect2>
+	<sect2 id="tgit-dug-commit-hooks">
+		<title>Bypassing Git Hooks</title>
+		<para>
+			Select <guilabel>Bypass Git hooks</guilabel> to skip the Git
+			<literal>pre-commit</literal> and <literal>commit-msg</literal>
+			hooks for this commit. This is equivalent to
+			<literal>git commit --no-verify</literal>; other Git hooks and
+			TortoiseGit hook scripts still run.
+			The checkbox is unchecked by default and is reset after a successful
+			commit. After a failed commit, it remains selected so you can retry.
+		</para>
+	</sect2>
 	<sect2 id="tgit-dug-commit-changelists">
 		<title>Change Lists</title>
 		<para>
